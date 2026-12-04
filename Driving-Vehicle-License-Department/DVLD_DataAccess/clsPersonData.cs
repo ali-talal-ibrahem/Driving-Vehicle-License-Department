@@ -328,7 +328,7 @@ namespace DVLD_DataAccess
                 rowsAffected = command.ExecuteNonQuery();
 
             }
-            catch (Exception ex)
+            catch
             {
                 // Console.WriteLine("Error: " + ex.Message);
             }
@@ -348,21 +348,21 @@ namespace DVLD_DataAccess
             DataTable dt = new DataTable();
 
             SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
             string Query = "Select People.PersonID ,People.NationalNo ," +
                            "People.FirstName ,People.SecondName ,People.ThirdName ,People.LastName , " +
                            "CASE WHEN People.Gendor = 0 THEN 'Male' WHEN People.Gendor = 1 THEN 'Female' END AS Gendor ," +
                            "People.DateOfBirth ,Countries.CountryName ,People.Phone ,People.Email From People INNER JOIN Countries ON Countries.CountryID = People.NationalityCountryID";
+
             SqlCommand Command = new SqlCommand(Query, Connection);
 
             try
             {
-
                 Connection.Open();
 
                 SqlDataReader reader = Command.ExecuteReader();
 
-                if (reader.HasRows)
-                {
+                if (reader.HasRows) {
                     dt.Load(reader);
                 }
 
@@ -372,14 +372,10 @@ namespace DVLD_DataAccess
             catch (Exception ex)
             {
 
-
             }
-            finally
-            {
+            finally {
                 Connection.Close();
             }
-
-
             return dt;
         }
         public static bool IsPersonExist(int PersonID)
