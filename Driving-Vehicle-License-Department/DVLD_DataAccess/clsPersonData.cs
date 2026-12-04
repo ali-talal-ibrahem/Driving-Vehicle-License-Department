@@ -315,11 +315,11 @@ namespace DVLD_DataAccess
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"Delete People where PersonID = @PersonID";
+            string query = $"Delete People where PersonID = {PersonID}";
 
             SqlCommand command = new SqlCommand(query, connection);
 
-            command.Parameters.AddWithValue("@PersonID", PersonID);
+            //command.Parameters.AddWithValue("@PersonID", PersonID);
 
             try
             {
