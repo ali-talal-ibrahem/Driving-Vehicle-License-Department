@@ -16,8 +16,10 @@ namespace DVLD_WindowsForm_Presentation.People
         private void _RefreshPeopleList()
         {
             dgv_PeopleInformation.DataSource = clsPerson.GetAllPeople();
+
             int CountAllPeople = dgv_PeopleInformation.RowCount;
             lbl_ResulrPeopleCount.Text = "Result : " + CountAllPeople.ToString();
+
             cb_Filter.SelectedIndex = 0;
         }
 
@@ -62,7 +64,20 @@ namespace DVLD_WindowsForm_Presentation.People
 
         private void cms_DeletePerson_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Delete Person Soon...");
+
+            if (MessageBox.Show("Are You Sure You Need Delete Person ID = " + dgv_PeopleInformation.CurrentRow.Cells[0].Value + " ?", "Confirm Delete", MessageBoxButtons.OKCancel , MessageBoxIcon.Warning) == DialogResult.OK) { 
+            
+
+            if (clsPerson.DeletePerson((int)dgv_PeopleInformation.CurrentRow.Cells[0].Value))
+            {
+                MessageBox.Show("Delete Person ID=" + (int)dgv_PeopleInformation.CurrentRow.Cells[0].Value + " Done!", "Done Delete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                _RefreshPeopleList();
+            }
+            else {
+                MessageBox.Show("Error Delete Person ID=" + (int)dgv_PeopleInformation.CurrentRow.Cells[0].Value, "Error Delete", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            }
         }
 
         private void cms_SendEmail_Click(object sender, EventArgs e)
@@ -79,48 +94,12 @@ namespace DVLD_WindowsForm_Presentation.People
 
         private void txb_Filter_TextChanged(object sender, EventArgs e)
         {
-            if (cb_Filter.SelectedIndex.ToString() == "PersonID" || cb_Filter.SelectedIndex.ToString() == "NO." || cb_Filter.SelectedIndex.ToString() == "Phone") { 
-                
-            }
 
-
-            if(string.IsNullOrEmpty(txb_Filter.Text.Trim()))
-            {
-                _RefreshPeopleList();
-                return;
-            }
-
-            string FilterColumnName = cb_Filter.SelectedItem.ToString();
-
-            //dgv_PeopleInformation.DataSource = clsPerson.GetAllPeopleByFilter(FilterColumnName, txb_Filter.Text.Trim());
         }
 
         private void txb_Filter_KeyPress(object sender, KeyPressEventArgs e)
         {
 
-            string selectedFilter = cb_Filter.SelectedItem?.ToString();
-
-            if (selectedFilter == "PersonID" || selectedFilter == "Phone")
-            {
-
-                if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
-                {
-                    e.Handled = true;
-
-
-                    errorProvider1.SetError(txb_Filter, "هذا الخيار يقبل الأرقام فقط!");
-                }
-                else
-                {
-
-                    errorProvider1.SetError(txb_Filter, "");
-                }
-            }
-            else
-            {
-
-                errorProvider1.SetError(txb_Filter, "");
-            }
         }
     
     

@@ -45,6 +45,7 @@
             this.txb_Filter = new System.Windows.Forms.TextBox();
             this.sendEmailToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_PeopleInformation)).BeginInit();
             this.contextMenuStrip.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
@@ -235,6 +236,18 @@
             // 
             this.errorProvider1.ContainerControl = this;
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("SAHAR", 21F);
+            this.label2.ForeColor = System.Drawing.Color.White;
+            this.label2.Location = new System.Drawing.Point(1, 12);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(185, 54);
+            this.label2.TabIndex = 8;
+            this.label2.Text = "Manage People";
+            // 
             // frmManagePeopleForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -248,6 +261,7 @@
             this.Controls.Add(this.btn_AddNewPerson);
             this.Controls.Add(this.lbl_ResulrPeopleCount);
             this.Controls.Add(this.dgv_PeopleInformation);
+            this.Controls.Add(this.label2);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "frmManagePeopleForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -279,5 +293,6 @@
         private System.Windows.Forms.ToolStripMenuItem cms_SendEmail;
         private System.Windows.Forms.ToolStripMenuItem cms_CallPhone;
         private System.Windows.Forms.ErrorProvider errorProvider1;
+        private System.Windows.Forms.Label label2;
     }
 }

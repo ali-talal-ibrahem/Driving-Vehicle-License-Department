@@ -126,7 +126,7 @@
             this.Applications_DrivingLicensesServices_NewDrivingLicense_LocalLicense_TSM.ForeColor = System.Drawing.Color.White;
             this.Applications_DrivingLicensesServices_NewDrivingLicense_LocalLicense_TSM.Image = global::DVLD_WindowsForm_Presentation.Properties.Resources.icons8_magnetic_card_100;
             this.Applications_DrivingLicensesServices_NewDrivingLicense_LocalLicense_TSM.Name = "Applications_DrivingLicensesServices_NewDrivingLicense_LocalLicense_TSM";
-            this.Applications_DrivingLicensesServices_NewDrivingLicense_LocalLicense_TSM.Size = new System.Drawing.Size(177, 28);
+            this.Applications_DrivingLicensesServices_NewDrivingLicense_LocalLicense_TSM.Size = new System.Drawing.Size(180, 28);
             this.Applications_DrivingLicensesServices_NewDrivingLicense_LocalLicense_TSM.Text = "Local License";
             this.Applications_DrivingLicensesServices_NewDrivingLicense_LocalLicense_TSM.Click += new System.EventHandler(this.Applications_DrivingLicensesServices_NewDrivingLicense_LocalLicense_TSM_Click);
             // 
@@ -136,7 +136,7 @@
             this.Applications_DrivingLicensesServices_NewDrivingLicense_GlobalLicense_TSM.ForeColor = System.Drawing.Color.White;
             this.Applications_DrivingLicensesServices_NewDrivingLicense_GlobalLicense_TSM.Image = global::DVLD_WindowsForm_Presentation.Properties.Resources.icons8_globe_100;
             this.Applications_DrivingLicensesServices_NewDrivingLicense_GlobalLicense_TSM.Name = "Applications_DrivingLicensesServices_NewDrivingLicense_GlobalLicense_TSM";
-            this.Applications_DrivingLicensesServices_NewDrivingLicense_GlobalLicense_TSM.Size = new System.Drawing.Size(177, 28);
+            this.Applications_DrivingLicensesServices_NewDrivingLicense_GlobalLicense_TSM.Size = new System.Drawing.Size(180, 28);
             this.Applications_DrivingLicensesServices_NewDrivingLicense_GlobalLicense_TSM.Text = "International License";
             this.Applications_DrivingLicensesServices_NewDrivingLicense_GlobalLicense_TSM.Click += new System.EventHandler(this.Applications_DrivingLicensesServices_NewDrivingLicense_GlobalLicense_TSM_Click);
             // 
