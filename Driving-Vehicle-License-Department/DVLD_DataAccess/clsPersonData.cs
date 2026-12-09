@@ -86,16 +86,16 @@ namespace DVLD_DataAccess
 
             return isFound;
         }
-        public static bool GetPerosnInfoByNationalNO(string NationalNO, ref int PersonID, ref string FirstName, ref string SecondName, ref string ThirdName,
-           ref string LastName, ref string Phone, ref string Email, ref string Address,
-           ref int NationalityCountryID, ref short Gendor, ref DateTime DateOfBirth, ref string ImagePath)
-        {
 
+        public static bool GetPerosnInfoByNationalNO(string NationalNO, ref int PersonID, ref string FirstName, ref string SecondName, ref string ThirdName,
+            ref string LastName, ref string Phone, ref string Email, ref string Address,
+            ref int NationalityCountryID, ref short Gendor, ref DateTime DateOfBirth, ref string ImagePath)
+        {
             bool isFound = false;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT * FROM People WHERE NationalNO = @NationalNO";
+            string query = "SELECT * FROM People WHERE NationalNo = @NationalNO";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@NationalNO", NationalNO);
@@ -109,10 +109,10 @@ namespace DVLD_DataAccess
                 if (reader.Read())
                 {
                     isFound = true;
-
                     PersonID = (int)reader["PersonID"];
                     FirstName = reader["FirstName"].ToString();
                     SecondName = reader["SecondName"].ToString();
+                    LastName = reader["LastName"].ToString();
 
                     if (reader["ThirdName"] != DBNull.Value)
                     {
@@ -120,21 +120,11 @@ namespace DVLD_DataAccess
                     }
                     else
                     {
-                        ThirdName = "";
+                        ThirdName = ""; 
                     }
 
-                    LastName = reader["LastName"].ToString();
                     Phone = reader["Phone"].ToString();
-
-                    if (reader["Email"] != DBNull.Value)
-                    {
-                        Email = reader["Email"].ToString();
-                    }
-                    else
-                    {
-                        Email = "";
-                    }
-
+                    Email = reader["Email"].ToString();
                     Address = reader["Address"].ToString();
                     NationalityCountryID = (int)reader["NationalityCountryID"];
                     Gendor = (byte)reader["Gendor"];
@@ -148,27 +138,27 @@ namespace DVLD_DataAccess
                     {
                         ImagePath = "";
                     }
+
                 }
-                else
-                {
+                else { 
                     isFound = false;
                 }
 
-
                 reader.Close();
+
             }
-            catch (Exception ex)
+            catch
             {
-                // Handel Exception
+
             }
             finally
             {
                 connection.Close();
             }
 
-
             return isFound;
         }
+
         public static int AddNewPerson(string NationalNo , string FirstName , string SecondName , string ThirdName , string LastName , DateTime DateOfBirth , short Gendor , string Address , string Phone , string Email , int NationalityCountryID , string ImagePath) 
         {
             int PersonID = -1;
