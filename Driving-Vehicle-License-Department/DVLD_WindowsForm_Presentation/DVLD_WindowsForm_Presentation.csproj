@@ -49,6 +49,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Global Classes\clsValidatoin.cs" />
+    <Compile Include="People\Email&amp;Call\frmSendEmail.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="People\Email&amp;Call\frmSendEmail.Designer.cs">
+      <DependentUpon>frmSendEmail.cs</DependentUpon>
+    </Compile>
     <Compile Include="People\Forms\frmAdd_EditPreson.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -71,6 +77,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="MainScreen.resx">
       <DependentUpon>MainScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\Email&amp;Call\frmSendEmail.resx">
+      <DependentUpon>frmSendEmail.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\Forms\frmAdd_EditPreson.resx">
       <DependentUpon>frmAdd_EditPreson.cs</DependentUpon>

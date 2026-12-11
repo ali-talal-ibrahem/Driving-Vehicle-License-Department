@@ -3,6 +3,7 @@ using System.Data;
 using DVLD_Business;
 using System.Windows.Forms;
 using System.Diagnostics;
+using DVLD_WindowsForm_Presentation.People.Email_Call;
 
 namespace DVLD_WindowsForm_Presentation.People
 {
@@ -82,7 +83,10 @@ namespace DVLD_WindowsForm_Presentation.People
 
         private void cms_SendEmail_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Send Email Soon...");
+            int PersonID = (int)dgv_PeopleInformation.CurrentRow.Cells[0].Value;
+            clsPerson Person = clsPerson.Find(PersonID);
+            frmSendEmail SendEmailForm = new frmSendEmail(Person.Email);
+            SendEmailForm.ShowDialog();
         }
 
         private void cms_CallPhone_Click(object sender, EventArgs e)
